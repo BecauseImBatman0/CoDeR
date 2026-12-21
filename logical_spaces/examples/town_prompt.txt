@@ -1,0 +1,5 @@
+Build an explorable, interactive whitebox town world: 12 city blocks and 48 buildings, with at least 3 having enterable interiors;
+include roads and 6 vehicles, 2 of which are driveable. Implement toggleable doors that affect walking collision, a driver camera bound to the vehicle pose,
+exclusive seats shared between two Travelers, a pool that continues filling even when offscreen, and construction that progresses with shared world time.
+Use a shared world clock and state that can be saved, restored, and reset. Use explicit interfaces between modules, and keep buildings and roads at realistic, navigable scales.
+Use procedural loops for repeating structures to keep the code concise. Produce one integrated world.

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Local runtime outputs & recordings
+logical_spaces/.local/
+mainworlds/experiments/*/runs/
+mainworlds/experiments/*/worldsystem/runs/
+mainworlds/tmp/
+rendering/reprojection/build/
+rendering/artist_inference/demo_outputs/
+
+# Model weights & checkpoints (download separately)
+models/
+checkpoints/
+*.safetensors
+*.distcp
+*.ckpt
+*.pt
+*.pth
+
+# Locally prepared MANO & SMPL+H runtime meshes (generated via mainworlds/scripts/prepare_body_assets.py)
+mainworlds/experiments/smplh-ego-world/world/experiments/mano-piano/assets/
+mainworlds/experiments/smplh-ego-world/world/experiments/smplh-piano/assets/
+mainworlds/experiments/MainWorld4/assets/
+mainworlds/experiments/MainWorld4/poses/evaluated/
+
+# Node & OS
+node_modules/
+.DS_Store
+*.log
+*.pending

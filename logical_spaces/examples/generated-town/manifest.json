@@ -1,0 +1,32 @@
+{
+  "schema": "delm-world.manifest.v1",
+  "run_id": "20261109-182203-039c0c",
+  "seed": 42,
+  "travelers": 2,
+  "framework_sha256": "1a958026f8bff37a05fa459e9ee5e749da0dd4ed52b063f6cfda40b0d409d89c",
+  "modules": [
+    "spaces/cockpit.mjs",
+    "spaces/town.mjs",
+    "spaces/vehicles.mjs"
+  ],
+  "sources": [
+    {
+      "path": "spaces/cockpit.mjs",
+      "sha256": "e1769d2fb2f85101ae7de8f53106469be6e905533056f2d7e97fd868c6f4fbba",
+      "author": "agent-2",
+      "publication": "6b1d934ddbd94de7af6492d1a92733fd"
+    },
+    {
+      "path": "spaces/town.mjs",
+      "sha256": "7bd48d5337c47d9c0e41cbb2555cbfa631c27e7c2ae66824e38b1a7f2513d79c",
+      "author": "agent-1",
+      "publication": "698d68395e074914ab09078bef71515f"
+    },
+    {
+      "path": "spaces/vehicles.mjs",
+      "sha256": "5c853d8142e3e457a42fc921d5ee50050bfbf49adbc47ce288bbaa2fb62eb51a",
+      "author": "agent-2",
+      "publication": "6b1d934ddbd94de7af6492d1a92733fd"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "coder.demo-catalog.v1",
+  "demos": [
+    {
+      "id": "campfire_night",
+      "title": "Lakeside Cabin Campfire (Nighttime, First-Frame Guided)",
+      "description": "Lakeside timber cabin at night illuminated by a flickering outdoor campfire, guided by a nighttime target first frame.",
+      "white": "campfire_night/white.mkv",
+      "depth": "campfire_night/depth.mkv",
+      "first_image": "campfire_night/first_frame.png",
+      "prompt_file": "campfire_night/prompt.txt",
+      "image_reference_role": "target_first_frame",
+      "seed": 42,
+      "steps": 40,
+      "width": 1280,
+      "height": 704,
+      "frames": 124,
+      "fps": 24,
+      "sha256": {
+        "white": "9a91a6095b98ff0fe9117451ecc136fcc98d494ac16dcc64fe7b32024142b0a9",
+        "depth": "15352a3f55a84cebcc31e1bbdcd087d0c19738b09f0375acca39983c6fdd56fe",
+        "first_image": "336872339c44bbf071a1ea3eb4135382788a4e64f9014b0aface2cc9d6b4cd5e"
+      }
+    },
+    {
+      "id": "gymnast_anime",
+      "title": "Indoor Gymnastics Motion (2D Anime Style, First-Frame Guided)",
+      "description": "Full-body indoor gymnastics trajectory restyled into 2D cel-shaded Japanese anime via first-frame appearance guidance.",
+      "white": "gymnast_anime/white.mkv",
+      "depth": "gymnast_anime/depth.mkv",
+      "first_image": "gymnast_anime/first_frame.png",
+      "prompt_file": "gymnast_anime/prompt.txt",
+      "image_reference_role": "target_first_frame",
+      "seed": 42,
+      "steps": 40,
+      "width": 1280,
+      "height": 704,
+      "frames": 124,
+      "fps": 24,
+      "sha256": {
+        "white": "aed50faf8078550217326dd2692b8994bd563d2e7636b836d7a861e3239dc681",
+        "depth": "27dff82135ec58c8310b1b0920d09ad6b74602e5eae0f16a39aa81cee7a4c52e",
+        "first_image": "62000ff471e0bcf67a7aa69b86d133c83c015d9bc3f34a102fab5a43de3b3dcf"
+      }
+    },
+    {
+      "id": "arcade_library",
+      "title": "Timber-Arched Library Traversal (Photorealistic, Text + Whitebox Only)",
+      "description": "Forward camera traversal through a timber-arched library toward an open animated book, rendered directly from whitebox + depth + text without first-frame guidance.",
+      "white": "arcade_library/white.mkv",
+      "depth": "arcade_library/depth.mkv",
+      "first_image": null,
+      "prompt_file": "arcade_library/prompt.txt",
+      "image_reference_role": null,
+      "seed": 42,
+      "steps": 40,
+      "width": 1280,
+      "height": 704,
+      "frames": 124,
+      "fps": 24,
+      "sha256": {
+        "white": "d658a601dd2cb70834b52671ef38e03335ce04bb0f8a9efdc54d46aa9f612d7c",
+        "depth": "f9d121884a2abfe5c71a784f4a6107f782e3004568e0640b0c6e9260f96f1116"
+      }
+    }
+  ]
+}

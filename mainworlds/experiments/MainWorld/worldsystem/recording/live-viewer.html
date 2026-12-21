@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Live Observations &amp; Depth</title>
+<style>body{max-width:1400px;margin:32px auto;padding:0 20px;background:#172a23;color:#e6eddf;font:16px/1.7 system-ui}a{color:#c1dfaa}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}canvas{width:100%;background:#000}input{width:min(650px,80vw)}code{word-break:break-all}button{padding:7px 18px;font:inherit}small{color:#bfd0bd}</style>
+<h1>Live Observations &amp; Depth</h1><p id="status">Loading observations…</p><p><input id="timeline" type="range" min="0" max="0" step="1" value="0"> <button id="play">Play</button></p>
+<div class="grid"><section><h2>White-Clay RGB</h2><canvas id="rgb"></canvas></section><section><h2>Metric Depth</h2><canvas id="depth"></canvas><small>Displayed as distance grayscale; stored as Float32 camera-space Z (0 = background).</small></section></div>
+<p id="frame"></p><p><a id="download">Download current observation (RGB, depth, camera &amp; state)</a> · <a href="manifest.json">Observation manifest</a> · <a href="read_rgbd.py">Python reader &amp; reprojection helper</a> · <a href="../">Back to recording</a></p><p id="error" role="alert"></p>
+<script type="module">
+const $=s=>document.querySelector(s),manifest=await fetch('manifest.json').then(r=>r.json()),W=manifest.width,H=manifest.height;
+for(const id of ['rgb','depth']){$('#'+id).width=W;$('#'+id).height=H;}
+$('#timeline').max=manifest.frameCount-1;$('#status').textContent=`${manifest.frameCount} captured frames · ${manifest.duration.toFixed(2)} s · RGB and depth synchronized`;
+let generation=0,playing=false;
+async function show(index){const token=++generation,row=manifest.frames[index];$('#download').href=row.path;$('#download').download=row.path.split('/').at(-1);
+ try{const response=await fetch(row.path);if(!response.ok)throw Error('Failed to load observation');const bytes=new Uint8Array(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());if(token!==generation)return;
+ const size=new DataView(bytes.buffer).getUint32(0,true),record=JSON.parse(new TextDecoder().decode(bytes.subarray(4,4+size))),offset=4+size;
+ $('#rgb').getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(bytes.buffer.slice(offset,offset+W*H*4)),W,H),0,0);
+ const depths=new DataView(bytes.buffer,offset+W*H*4),image=new ImageData(W,H),range=[];for(let i=0;i<W*H;i+=997){const z=depths.getFloat32(i*4,true);if(z>0)range.push(z);}range.sort((a,b)=>a-b);const max=Math.max(.1,range[Math.floor(range.length*.95)]??20);
+ for(let i=0;i<W*H;i++){const z=depths.getFloat32(i*4,true),v=z>0?Math.max(0,255-Math.round(Math.min(1,z/max)*230)):0,j=i*4;image.data[j]=v;image.data[j+1]=v;image.data[j+2]=v;image.data[j+3]=255;}$('#depth').getContext('2d').putImageData(image,0,0);
+ $('#frame').textContent=`Frame ${index+1} · Recording ${record.seconds.toFixed(3)} s · World time ${record.worldTime.toFixed(3)} s`;$('#error').textContent='';
+ }catch(error){$('#error').textContent=error.message;}
+}
+$('#timeline').oninput=()=>{playing=false;$('#play').textContent='Play';show(Number($('#timeline').value));};
+$('#play').onclick=()=>{playing=!playing;$('#play').textContent=playing?'Pause':'Play';if(playing)tick();};
+async function tick(){if(!playing)return;let index=Number($('#timeline').value);if(index>=manifest.frameCount-1)index=-1;$('#timeline').value=++index;const start=performance.now();await show(index);if(playing)setTimeout(tick,Math.max(0,(manifest.frames[index+1]?.seconds-manifest.frames[index].seconds)*1000-(performance.now()-start))||42);}
+await show(0);
+</script></html>

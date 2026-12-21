@@ -1,0 +1,11 @@
+{
+  "model_root": "models/MiniMax-H3",
+  "lora": true,
+  "lora_rank": 128,
+  "lora_alpha": 64,
+  "control_blocks_places": [0, 10, 20, 30, 40],
+  "control_in_dim": 49,
+  "video_shift": 12.0,
+  "audio_flow_shift": 3.0,
+  "seed": 42
+}

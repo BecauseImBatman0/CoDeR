@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MainWorld II · Silverhaven</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"../creator-world/vendor/three/build/three.module.js"}}</script>
+</head>
+<body>
+  <canvas id="world" aria-label="Silverhaven 3D World"></canvas>
+  <header><a class="brand" href="../../" title="Back to All Worlds"><span class="sigil">♜</span><span>Silverhaven<small>MAINWORLD II · SILVERHAVEN</small></span></a><nav><span id="compass">N · 000°</span><button id="record-toggle">● P · Record</button><button id="material">White Model</button><button id="map-open">M · Kingdom Map</button></nav></header>
+  <section id="welcome"><div class="eyebrow">THE RIVER REMEMBERS EVERY KINGDOM</div><h1>Blades and starlight,<br>flowing into one river.</h1><p>Cross the stone bridges of Silverhaven and wander between red tiles and timber beams.<br>Distant bells echo from beneath the dome.</p><button class="primary" id="start">Enter Silverhaven <span>↗</span></button><button class="quiet" id="tour">Kingdom Overview</button><small>WASD Move · Mouse Look · E Interact · J / K Fly</small></section>
+  <div id="reticle" hidden>·</div><div id="interaction" hidden><kbd>E</kbd> <span></span></div>
+  <aside id="location"><div class="eyebrow">KINGDOM OF SILVERHAVEN</div><h2 id="place">Silverhaven · Riverside Town</h2><p id="description">Among stone bridges, spires, and red-tiled roofs</p><small id="coordinates"></small></aside>
+  <aside id="inventory" hidden><span>Traveler Gear</span><strong id="equipment">Empty-Handed</strong><small>1 Sword · 2 Spear · 3 Staff · Q Stow<br>Left Click Swing / Cast</small></aside>
+  <button id="minimap-open" aria-label="Open map"><canvas id="minimap" width="260" height="260"></canvas><span>Silverhaven Map <b>↗</b></span></button>
+  <footer><span><kbd>WASD</kbd> Move &nbsp; <kbd>SHIFT</kbd> Run &nbsp; <kbd>SPACE</kbd> Jump &nbsp; <kbd>E</kbd> Interact</span><span><kbd>V</kbd> View &nbsp; <kbd>J / K</kbd> Fly &nbsp; <kbd>ESC</kbd> Release Mouse</span></footer>
+  <div id="overview-bar" hidden><span>Silverhaven Overview · Drag to orbit, scroll to zoom</span><button id="return">Return to Traveler ↙</button></div>
+  <div id="record-status" hidden role="status"><span id="record-message"></span><button id="record-recover" hidden>Recover Save</button><a id="record-files" hidden target="_blank">View Recording ↗</a></div>
+  <div id="toast" hidden role="status"></div><div id="fatal" hidden role="alert"></div>
+  <dialog id="atlas"><div class="map-heading"><div><div class="eyebrow">BEYOND THE WALLS, ABOVE THE CLOUDS</div><h2>Beyond the gate, toward the distant peaks.</h2></div><button id="map-close">Close ×</button></div><div class="atlas-grid"><canvas id="map" width="800" height="850"></canvas><div id="destinations"></div></div><p class="map-note">Select "Oath Sword in the Stone" on the map, approach, and press E to draw the sword; hold Left Click or press F to raise and aim the blade, release Left Click to lower your hand, and press E while aiming at a target to interact. Exit through the South Gate, cross Dragonwatch Bridge, and climb the hilltop into the Dragon's Lair. Approach the dragon's flank and press E to mount, J to ascend / K to descend, and E after landing to dismount.</p></dialog>
+  <script type="module" src="./app.mjs"></script>
+</body></html>

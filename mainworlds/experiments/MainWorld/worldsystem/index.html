@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MainWorld I · Genesis</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"../../creator-world/vendor/three/build/three.module.js"}}</script>
+</head>
+<body>
+  <canvas id="world" aria-label="Interactive 3D white-clay world"></canvas>
+  <header>
+    <div class="brand-row"><a class="brand" href="../../../" title="Back to All Worlds"><span class="brand-mark">M<span>W</span></span><div><strong>MAINWORLD</strong><small>GENESIS / WORLD 001</small></div></a><a class="all-worlds" href="../../../">← All Worlds</a></div>
+    <div id="compass" aria-label="Heading">N <span>000°</span></div>
+    <nav class="toolbar"><span class="live"><i></i>World Running</span><button id="rocket-launch" title="Press L to launch the rocket (watch from inside or outside)" hidden>L · Launch Rocket</button><button id="record-toggle" title="Press P to start or stop recording">● P · Record</button><button id="material" title="Toggle white-clay and semantic materials">White Clay</button><button id="map-open">M <span>Map</span></button></nav>
+  </header>
+  <div id="reticle" aria-hidden="true"></div>
+  <div id="interaction" hidden><kbd>E</kbd><span></span></div>
+  <section id="welcome" class="panel">
+    <div class="eyebrow">A WORLD WAITING TO BE EXPLORED</div>
+    <h1>Genesis awaits,<br>your journey begins.</h1>
+    <p>Walk across connected avenues and twelve distinct neighborhoods.<br>Start from the corner home to explore courtyards, plazas, and garden villas.</p>
+    <button id="start" class="primary">Enter World <span>↗</span></button>
+    <small>WASD Move · J Ascend / K Descend · Mouse Look · M World Map · N Phone</small>
+  </section>
+  <aside id="location-card"><div class="eyebrow">CURRENT LOCATION</div><h2 id="location-name">Building World</h2><p id="location-description">Loading terrain and scene…</p><div id="travel-state">First-Person · Walking</div></aside>
+  <aside id="minimap-card" class="panel"><button id="minimap-open" aria-label="Open world map"><canvas id="minimap" width="540" height="300"></canvas><div><span>World Map <b>↗</b></span><small id="coordinates">X 0 · Z 0</small></div></button></aside>
+  <section id="world-time-panel" class="panel" aria-label="Shared World Time Controls">
+    <div class="traveler-controls"><label for="traveler-select">Traveler</label><select id="traveler-select" aria-label="Switch traveler"></select><button id="traveler-add">+ Add Traveler</button></div>
+    <div class="time-heading"><label for="world-time-input">World Time</label><input id="world-time-input" value="00:00:00.0" aria-label="World time in hours, minutes, and seconds" title="Enter HH:MM:SS or seconds" autocomplete="off" spellcheck="false"><select id="world-time-extent" aria-label="Timeline range"><option value="600">10 min</option><option value="3600">1 hr</option><option value="86400">24 hr</option></select></div>
+    <input id="world-time-range" type="range" min="0" max="600" step="0.1" value="0" aria-label="Scrub world time">
+    <div class="time-scale"><span>Shared world · independent travelers</span><span id="world-time-end">00:10:00</span></div>
+    <div class="time-actions"><button id="world-time-toggle" aria-pressed="false">Ⅱ Pause</button><button data-time-step="-10" aria-label="Rewind 10 seconds">−10s</button><button data-time-step="10" aria-label="Skip forward 10 seconds">+10s</button><select id="world-time-speed" aria-label="World time speed"><option value="0.25">0.25×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></div>
+  </section>
+  <footer><div class="controls"><span><kbd>WASD</kbd>Move</span><span><kbd>J</kbd>Up <kbd>K</kbd>Down</span><span><kbd>SHIFT</kbd>Run</span><span><kbd>SPACE</kbd>Jump</span><span><kbd>E</kbd>Interact</span><span><kbd>N</kbd>Phone</span><span><kbd>L</kbd>Launch</span><span><kbd>V</kbd>View</span><span><kbd>ESC</kbd>Release Cursor</span></div><span id="clock">00:00</span></footer>
+  <aside id="record-status" class="panel" role="status" hidden><span id="record-message"></span> <a id="record-files" target="_blank" hidden>Open Files ↗</a> <button id="record-recover" hidden>Retry Save</button></aside>
+  <div id="toast" role="status" hidden></div>
+  <div id="fatal" class="panel" role="alert" hidden></div>
+  <dialog id="map-dialog" aria-labelledby="map-title">
+    <div class="map-heading"><div><div class="eyebrow">MAINWORLD / ATLAS</div><h2 id="map-title">Connected Avenues, Twelve Blocks.</h2></div><button id="map-close" aria-label="Close map">Close ×</button></div>
+    <div class="map-layout"><div class="map-figure"><canvas id="atlas" width="1400" height="850" aria-label="World districts and current position"></canvas><div class="map-legend"><span><i></i> Current Position</span><span>North ↑ · One Continuous World</span></div></div><div class="destinations"><div class="eyebrow">DESTINATIONS · FAST TRAVEL</div><div id="districts"></div><button id="overview">↗ Aerial Overview</button><p>You can also walk or drive freely between locations. Fast travel never resets vehicles, doors, or world time.</p></div></div>
+    <div class="map-bottom"><span id="discoveries">Visited 0 / 22</span><span>4 Avenues · 5 Cross Streets · 12 Blocks</span></div>
+  </dialog>
+  <div id="overview-bar" class="panel" hidden><span>Aerial Overview</span><button id="return">Return to Traveler ↙</button></div>
+  <aside id="ego-guide" class="panel" hidden><div class="eyebrow">INTERACTION WORKSHOP</div><h3>Step close, reach out.</h3><p id="ego-load">Loading hands and arms…</p><div id="ego-stations"></div></aside>
+  <aside id="pool-controls" class="panel" aria-label="Pool fill controls" hidden>
+    <div class="eyebrow">INTERACTION WORKSHOP</div><h3>Pool</h3>
+    <p>Walk up the steps to the rim and watch the water rise.</p>
+    <label for="pool-flow">Flow Rate <output id="pool-flow-value" for="pool-flow">1×</output></label>
+    <input id="pool-flow" type="range" min="0" max="4" step="0.25" value="1" aria-label="Flow rate multiplier">
+    <div class="pool-flow-scale"><span>0 · Paused</span><span>4×</span></div>
+    <p id="pool-depth" role="status">Depth 0.12 m</p>
+  </aside>
+  <aside id="cup-controls" class="panel" aria-label="Clear cup fill controls" hidden>
+    <div class="eyebrow">INTERACTION WORKSHOP</div><h3>Clear Cup Fill</h3>
+    <p>Watch the water rise through the clear glass; stops automatically when full.</p>
+    <label for="cup-flow">Flow Rate <output id="cup-flow-value" for="cup-flow">1×</output></label>
+    <input id="cup-flow" type="range" min="0" max="4" step="0.25" value="1" aria-label="Flow rate multiplier">
+    <div class="pool-flow-scale"><span>0 · Paused</span><span>4×</span></div>
+    <p id="cup-volume" role="status">Volume 0 mL</p><button id="cup-restart">Restart Fill</button>
+  </aside>
+  <section id="ego-player" class="panel" hidden aria-label="Hand interaction controls">
+    <div class="ego-heading"><div><div class="eyebrow">FREE INTERACTION</div><strong id="ego-title"></strong></div><button id="ego-exit">E · Release</button></div>
+    <p id="ego-phase"></p>
+    <p class="ego-hint">WASD Move · Mouse Look · Step away to release</p>
+    <div class="ego-controls"><button id="ego-audio" hidden>Enable Audio</button><select id="ego-piano-mode" aria-label="Piano performance mode" hidden><option value="single-index">Single-Index</option><option value="two-hands">Two-Handed</option></select></div>
+  </section>
+  <aside id="home-piano" class="panel" hidden><div class="home-keys"><span data-home-note="1"><kbd>1</kbd><small>G3</small></span><span data-home-note="2"><kbd>2</kbd><small>A3</small></span><span data-home-note="3"><kbd>3</kbd><small>B3</small></span><span data-home-note="4"><kbd>4</kbd><small>C4</small></span><span data-home-note="5"><kbd>5</kbd><small>D4</small></span><span data-home-note="6"><kbd>6</kbd><small>E4</small></span><span data-home-note="7"><kbd>7</kbd><small>F4</small></span><span data-home-note="8"><kbd>8</kbd><small>G4</small></span><span data-home-note="9"><kbd>9</kbd><small>A4</small></span></div><div id="home-piano-status">6678 = E E F G · E Release</div></aside>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

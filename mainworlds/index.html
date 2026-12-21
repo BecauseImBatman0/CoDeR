@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoDeR · MainWorlds I–IV</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171b22;
+      --panel-hover: #1f2530;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f5f8;
+      --muted: #98a2b3;
+      --accent: #68b5ff;
+      --badge: rgba(104, 181, 255, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #1a2130 0%, var(--bg) 55%);
+      color: var(--text);
+      padding: 48px 24px 64px;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 40px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      max-width: 720px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      background: var(--panel-hover);
+      border-color: rgba(104, 181, 255, 0.45);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--badge);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .arrow {
+      font-size: 18px;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 650;
+    }
+    .desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: #c5cedb;
+    }
+    .tags span {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 4px 9px;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">CoDeR · Code Plans, Diffusion Renders</div>
+      <h1>MainWorlds I–IV</h1>
+      <p class="subtitle">
+        Four interactive, open-ended Three.js white-model worlds with built-in compact trajectory recording
+        and offline RGB-D / G-buffer export for diffusion video rendering.
+      </p>
+    </header>
+
+    <section class="grid">
+      <a class="card" href="./experiments/MainWorld/worldsystem/">
+        <div>
+          <div class="card-top"><span class="num">MainWorld I</span><span class="arrow">↗</span></div>
+          <h2>Genesis</h2>
+          <p class="desc">
+            A 12-district town with enterable home interiors, drivable vehicles, rocket launch system,
+            egocentric hand interactions (piano, bottle, cup fill, filling pool), and shared multi-traveler world time.
+          </p>
+        </div>
+        <div class="tags">
+          <span>12 Districts</span><span>Ego Hands</span><span>Shared Clock</span><span>Press P to Record</span>
+        </div>
+      </a>
+
+      <a class="card" href="./experiments/MainWorld2/">
+        <div>
+          <div class="card-top"><span class="num">MainWorld II</span><span class="arrow">↗</span></div>
+          <h2>Silverhaven</h2>
+          <p class="desc">
+            A riverside medieval kingdom featuring stone bridges, spires, an interactive sword-in-the-stone,
+            weapon handling (sword, spear, staff), flight traversal, and a soaring dragon.
+          </p>
+        </div>
+        <div class="tags">
+          <span>Medieval Town</span><span>Dragon</span><span>Weapons &amp; Flight</span><span>Press P to Record</span>
+        </div>
+      </a>
+
+      <a class="card" href="./experiments/MainWorld3/">
+        <div>
+          <div class="card-top"><span class="num">MainWorld III</span><span class="arrow">↗</span></div>
+          <h2>Pinefire &amp; Stars</h2>
+          <p class="desc">
+            A miniature planetary system with curved-horizon surface exploration, varying planetary gravity,
+            an interactive campfire base, beacons, and a flyable spacecraft with autopilot and manual control.
+          </p>
+        </div>
+        <div class="tags">
+          <span>8 Planets</span><span>Spacecraft</span><span>Gravity &amp; Orbits</span><span>Press P to Record</span>
+        </div>
+      </a>
+
+      <a class="card" href="./experiments/MainWorld4/">
+        <div>
+          <div class="card-top"><span class="num">MainWorld IV</span><span class="arrow">↗</span></div>
+          <h2>White City Crossfire</h2>
+          <p class="desc">
+            A tactical urban courtyard with two switchable players, three weapons (P9 pistol, R4 rifle,
+            S8 6× scoped sniper), patrolling adversaries, and synchronized dual-player recording.
+          </p>
+        </div>
+        <div class="tags">
+          <span>Dual-Player FPS</span><span>6× Scope</span><span>Paired Recording</span><span>Press P to Record</span>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      <strong>Recording Controls:</strong> Inside any world, press <kbd>P</kbd> to start recording compact interaction
+      trajectories and press <kbd>P</kbd> again to stop and save. When offline export dependencies
+      (Node.js, Playwright/Chromium, FFmpeg) are installed, the server automatically bakes 1280×704 @ 24 fps
+      white-model videos, G-buffers, and 124-frame clips for downstream surface reprojection and Artist diffusion rendering.
+    </footer>
+  </main>
+</body>
+</html>

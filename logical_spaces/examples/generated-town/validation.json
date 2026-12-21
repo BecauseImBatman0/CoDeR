@@ -1,0 +1,290 @@
+{
+  "schema": "delm-world.validation.v1",
+  "passed": true,
+  "checks": [
+    {
+      "name": "contracts_and_runtime_bindings",
+      "status": "passed",
+      "detail": {
+        "seed": 42,
+        "time": 0,
+        "modules": [
+          {
+            "id": "cockpit",
+            "summary": "Two exclusive driver seats bound directly to live vehicle poses",
+            "owns": [],
+            "requires": {
+              "vehiclePose": {
+                "from": "vehicles.pose",
+                "type": "pose"
+              },
+              "vehiclePose2": {
+                "from": "vehicles.pose2",
+                "type": "pose"
+              }
+            },
+            "provides": {
+              "driverPosition": "position",
+              "secondDriverPosition": "position"
+            }
+          },
+          {
+            "id": "town",
+            "summary": "Twelve walkable town blocks, interiors, persistent pool and timed construction",
+            "owns": [
+              "town.doors",
+              "town.pool",
+              "town.construction"
+            ],
+            "requires": {},
+            "provides": {
+              "clock": "number",
+              "obstacles": "json",
+              "waterLevel": "number",
+              "progress": "number",
+              "buildings": "entity-set"
+            }
+          },
+          {
+            "id": "vehicles",
+            "summary": "Six town cars, two driveable with obstacle-aware steering and persistent poses",
+            "owns": [
+              "vehicles.cars"
+            ],
+            "requires": {
+              "obstacles": {
+                "from": "town.obstacles",
+                "type": "json"
+              }
+            },
+            "provides": {
+              "pose": "pose",
+              "pose2": "pose",
+              "fleet": "json"
+            }
+          }
+        ],
+        "bindings": [
+          {
+            "from": "vehicles.pose",
+            "to": "cockpit.vehiclePose",
+            "type": "pose"
+          },
+          {
+            "from": "vehicles.pose2",
+            "to": "cockpit.vehiclePose2",
+            "type": "pose"
+          },
+          {
+            "from": "town.obstacles",
+            "to": "vehicles.obstacles",
+            "type": "json"
+          }
+        ],
+        "entities": 530,
+        "seats": 2,
+        "states": [
+          {
+            "key": "town.doors",
+            "owner": "town"
+          },
+          {
+            "key": "town.pool",
+            "owner": "town"
+          },
+          {
+            "key": "town.construction",
+            "owner": "town"
+          },
+          {
+            "key": "vehicles.cars",
+            "owner": "vehicles"
+          }
+        ],
+        "metadata": {
+          "cockpit.seats": "Two Travelers share each exclusive driver seat; camera translation and yaw follow the current vehicle pose.",
+          "town.counts": {
+            "blocks": 12,
+            "buildings": 48,
+            "enterable": 3,
+            "roadWidth": 8
+          },
+          "town.help": "WASD walk; E doors, valve, seats; two Travelers share exclusive seats. Pool north of town; construction south. Save/load/reset and pause use viewer controls.",
+          "vehicles.fleet": {
+            "total": 6,
+            "driveable": 2,
+            "commands": [
+              "vehicles.drive",
+              "vehicles.drive2"
+            ],
+            "controls": "E enters/exits nearest driver seat; WASD drives. Tab switches Travelers. Seats are exclusive."
+          }
+        }
+      }
+    },
+    {
+      "name": "state_ownership",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "geometry",
+      "status": "passed",
+      "detail": {
+        "entities": 530
+      }
+    },
+    {
+      "name": "shared_clock_and_offscreen_ticks",
+      "status": "passed",
+      "detail": {
+        "seconds": 30,
+        "changedStateKeys": [
+          "town.pool",
+          "town.construction"
+        ]
+      }
+    },
+    {
+      "name": "snapshot_restore_and_reset",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "exclusive_shared_seat",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "driver_camera_binding",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "door_geometry_and_collision",
+      "status": "passed",
+      "detail": null
+    }
+  ],
+  "world": {
+    "seed": 42,
+    "time": 0,
+    "modules": [
+      {
+        "id": "cockpit",
+        "summary": "Two exclusive driver seats bound directly to live vehicle poses",
+        "owns": [],
+        "requires": {
+          "vehiclePose": {
+            "from": "vehicles.pose",
+            "type": "pose"
+          },
+          "vehiclePose2": {
+            "from": "vehicles.pose2",
+            "type": "pose"
+          }
+        },
+        "provides": {
+          "driverPosition": "position",
+          "secondDriverPosition": "position"
+        }
+      },
+      {
+        "id": "town",
+        "summary": "Twelve walkable town blocks, interiors, persistent pool and timed construction",
+        "owns": [
+          "town.doors",
+          "town.pool",
+          "town.construction"
+        ],
+        "requires": {},
+        "provides": {
+          "clock": "number",
+          "obstacles": "json",
+          "waterLevel": "number",
+          "progress": "number",
+          "buildings": "entity-set"
+        }
+      },
+      {
+        "id": "vehicles",
+        "summary": "Six town cars, two driveable with obstacle-aware steering and persistent poses",
+        "owns": [
+          "vehicles.cars"
+        ],
+        "requires": {
+          "obstacles": {
+            "from": "town.obstacles",
+            "type": "json"
+          }
+        },
+        "provides": {
+          "pose": "pose",
+          "pose2": "pose",
+          "fleet": "json"
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "from": "vehicles.pose",
+        "to": "cockpit.vehiclePose",
+        "type": "pose"
+      },
+      {
+        "from": "vehicles.pose2",
+        "to": "cockpit.vehiclePose2",
+        "type": "pose"
+      },
+      {
+        "from": "town.obstacles",
+        "to": "vehicles.obstacles",
+        "type": "json"
+      }
+    ],
+    "entities": 530,
+    "seats": 2,
+    "states": [
+      {
+        "key": "town.doors",
+        "owner": "town"
+      },
+      {
+        "key": "town.pool",
+        "owner": "town"
+      },
+      {
+        "key": "town.construction",
+        "owner": "town"
+      },
+      {
+        "key": "vehicles.cars",
+        "owner": "vehicles"
+      }
+    ],
+    "metadata": {
+      "cockpit.seats": "Two Travelers share each exclusive driver seat; camera translation and yaw follow the current vehicle pose.",
+      "town.counts": {
+        "blocks": 12,
+        "buildings": 48,
+        "enterable": 3,
+        "roadWidth": 8
+      },
+      "town.help": "WASD walk; E doors, valve, seats; two Travelers share exclusive seats. Pool north of town; construction south. Save/load/reset and pause use viewer controls.",
+      "vehicles.fleet": {
+        "total": 6,
+        "driveable": 2,
+        "commands": [
+          "vehicles.drive",
+          "vehicles.drive2"
+        ],
+        "controls": "E enters/exits nearest driver seat; WASD drives. Tab switches Travelers. Seats are exclusive."
+      }
+    }
+  },
+  "modules": [
+    "spaces/cockpit.mjs",
+    "spaces/town.mjs",
+    "spaces/vehicles.mjs"
+  ]
+}

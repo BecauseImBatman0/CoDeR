@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Dual-View Recording</title>
+<style>body{max-width:1400px;margin:36px auto;padding:0 24px;background:#172a23;color:#e6eddf;font:16px/1.7 system-ui}a{color:#c1dfaa}code{word-break:break-all}button,input{font:inherit;background:#294136;color:inherit;padding:8px;border:1px solid #67806f;border-radius:5px}button:disabled{opacity:.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{padding:18px;border:1px solid #56705c;border-radius:10px}video{width:100%;aspect-ratio:20/11;background:#101511}small{color:#afc5b3}.links{display:flex;gap:18px;flex-wrap:wrap}#timeline{width:min(50vw,500px);vertical-align:middle}#error{color:#ffc7a7}@media(max-width:760px){.grid{grid-template-columns:1fr}}</style>
+<h1>One Session · Two Views</h1><p id="status">Loading paired recording…</p><p><code id="directory"></code></p>
+<p><button id="sync" disabled>Sync Play / Pause</button> <label>Time <input id="timeline" type="range" min="0" max="1" step="0.0416667" value="0"></label> <span id="time">0.00 s</span></p>
+<div class="grid"><section class="card" id="player-1"><h2>Player 1</h2><p class="status">Waiting to save</p><video controls preload="metadata"></video><p class="links"></p></section><section class="card" id="player-2"><h2>Player 2</h2><p class="status">Waiting to save</p><video controls preload="metadata"></video><p class="links"></p></section></div>
+<p><small>Both views share one timeline while preserving independent weapon, optic, depth, and reprojection data.</small></p><p id="error" role="alert"></p>
+<script>
+const $=s=>document.querySelector(s),videos=[...document.querySelectorAll('video')];
+$('#sync').onclick=()=>{const pause=videos.some(v=>!v.paused),time=Number($('#timeline').value);for(const v of videos){if(pause)v.pause();else if(v.dataset.ready){v.currentTime=time;v.play().catch(e=>$('#error').textContent=e.message);}}};
+$('#timeline').oninput=e=>{const time=Number(e.target.value);$('#time').textContent=time.toFixed(2)+' s';for(const v of videos){v.pause();if(v.dataset.ready)v.currentTime=time;}};
+videos[0].ontimeupdate=()=>{if(!videos[0].paused){$('#timeline').value=videos[0].currentTime;$('#time').textContent=videos[0].currentTime.toFixed(2)+' s';}};
+function link(container,label,href){const a=document.createElement('a');a.textContent=label;a.href=href;container.append(a);}
+async function poll(){try{
+ const response=await fetch('session.json');if(!response.ok)throw Error('Unable to load session manifest');const session=await response.json();let ready=0,duration=0,frames=[];
+ for(const id of ['player-1','player-2']){const view=session.views[id],card=$('#'+id);if(!view)continue;const r=await fetch(view.url+'status.json');if(!r.ok)throw Error('Waiting for '+id+' to save');const status=await r.json(),render=status.renders?.find(x=>x.id===status.autoRenderId);duration=Math.max(duration,status.duration??0);frames.push(status.frames);$('#directory').textContent=status.sessionDirectory??location.pathname;
+ card.querySelector('.status').textContent=render?({queued:'Trajectory saved · queued for export',preparing:'Rendering video, depth & reprojection',complete:'Video, depth & reprojection ready',failed:'Trajectory saved · export failed, open view details for log'}[render.state]??render.state):(status.state==='saved'?'Trajectory saved':'Recording');
+ const key=JSON.stringify([render?.id,render?.state]);if(card.dataset.render!==key){card.dataset.render=key;const links=card.querySelector('.links');links.replaceChildren();link(links,'View details',view.url);if(render?.state==='complete'){const base=view.url+render.url,video=card.querySelector('video');if(video.dataset.render!==render.id){video.src=base+'white.mp4';video.dataset.render=render.id;video.dataset.ready='true';}link(links,'Video',base+'white.mp4');link(links,'Depth & reprojection',base+'capture/');}}
+ if(render?.state==='complete')ready++;
+ }
+ $('#sync').disabled=ready!==2;$('#timeline').max=duration;$('#status').textContent=`${duration.toFixed(2)} s · Views ready: ${ready} / 2`+(frames.length===2&&frames[0]===frames[1]?` · ${frames[0]} synced state samples each`:'');$('#error').textContent='';
+}catch(e){$('#error').textContent=e.message;}}
+poll();setInterval(poll,2500);
+</script></html>

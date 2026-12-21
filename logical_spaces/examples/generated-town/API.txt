@@ -1,0 +1,85 @@
+Logical Spaces module API, version 1
+
+Work product: spaces/<id>.mjs, one self-contained ES module per logical space.
+Export `contract` and `create(api)`. Publish your module through the DeLM board.
+Own each module file exclusively; do not rewrite peers' modules or framework files.
+No npm packages, browser globals, filesystem, network, or imports are needed inside modules.
+The same code runs in Node for validation and in a Three.js browser viewer.
+Coordinates: meters, +Y up, [x,y,z]; yaw radians, positive yaw turns +Z towards +X.
+All mutable simulation state belongs in api.defineState/getState/setState.
+
+Example contract:
+export const contract = {
+  id: 'cockpit', summary: 'Driver seat and camera bound to the vehicle pose',
+  owns: ['cockpit.enabled'],
+  requires: {vehiclePose: {from:'vehicles.pose',type:'pose'}},
+  provides: {enabled:'boolean'}
+};
+export function create(api) {
+  api.defineState('cockpit.enabled', true);
+  api.provide('enabled', () => api.getState('cockpit.enabled'));
+  api.addSeat({id:'cockpit/driver',position:[0,1.6,0],poseInput:'vehiclePose',
+               controlTarget:'vehicles.drive'});
+  return {};
+}
+
+contract.id: lowercase letters/digits/hyphens, starts with a letter.
+contract.owns: unique global state keys, prefixed with '<module-id>.'.
+contract.provides: output-name -> type.
+contract.requires: input-name -> {from:'module.output',type:'...'}.
+Port types: pose {x,y,z,yaw}, position [x,y,z], number, boolean, string,
+entity-set (list of entity IDs), json (structured-cloneable data), event.
+Data ports must be implemented using api.provide(name, getter).
+Read other modules only through bound inputs or explicit commands.
+All modules are created before binding; do not read inputs during create().
+Use start(), tick(), render() for code needing bound inputs. Cyclic runtime bindings
+are supported; no artificial whole-plan barrier is needed.
+
+API:
+api.seed: deterministic integer seed. Do not use Math.random; derive seeded values.
+api.time(): shared world time in seconds, progresses independently of camera visibility.
+api.defineState(key, initial): declare a state key listed in contract.owns.
+api.getState(key): structured copy, so a consumer cannot mutate another owner's state.
+api.setState(key, value): only the defining module can write this key.
+api.entity({id,shape,position,size,yaw,color,collider,visible,label,interaction,tags}):
+  IDs start '<module-id>/'. shape: box, sphere, cylinder, cone, plane, torus.
+  position is center [x,y,z], size is full dimensions [width,height,depth].
+  Defaults: box, [0,0,0], [1,1,1], yaw 0, white, collider false, visible true.
+  Set collider:true for walls/solid objects; never block road/doorway openings.
+  Door tags:['door']; vehicle tags:['vehicle']; pool surface tags:['water'];
+  construction tags:['construction']. These tags enable optional interaction probes.
+  interaction:{command:'toggleDoor',args:{...}} adds an E-key interaction routed
+  to this module's commands. Doors should visibly move AND change collision geometry.
+api.updateEntity(id, {position?,size?,yaw?,color?,visible?,collider?,label?}): owned geometry only.
+api.getEntity(id): copy of an entity descriptor.
+api.provide(name, getter): implement a declared data output.
+api.input(name): read a declared input after binding, with type validation.
+api.emit(outputName,payload), api.on(inputName,callback): declared event bindings.
+api.command(moduleId,commandName,args={}): invoke another module's exposed command.
+api.addSeat({id,position:[x,y,z],poseInput?,controlTarget?,yaw?}):
+  position is local to poseInput if present, otherwise world position.
+  poseInput names this module's declared pose input. controlTarget:'vehicles.drive'
+  routes WASD driving to that command with {throttle,steer,dt}. The shared engine
+  enforces exclusive occupancy across Travelers and computes the driver's camera.
+  Camera yaw offset defaults to PI, facing vehicle-local +Z. Set yaw explicitly
+  only for a different seat-facing direction; free walking looks along local -Z.
+api.setSpawn([x,y,z]): initial Traveler positions (call once from the layout module).
+api.setMetadata(key,json): publish counts, labels or interaction hints for the inspector.
+
+create(api) returns optional hooks:
+{ start(), tick(dt), render(), commands:{toggleDoor(args),drive(args),...} }
+tick updates state; render derives geometry from state after ALL modules tick.
+All commands also trigger render. Keep closures immutable except registered state.
+Vehicle convention: moving forward increases z by cos(yaw), x by sin(yaw).
+drive({throttle,steer,dt}) should update registered pose and then render geometry.
+
+The framework provides two switchable Travelers, collision-aware walking, E-key
+interactions, seats/camera transforms, pause/resume, snapshot/save/load and reset.
+Always bind genuinely shared state rather than copying independent vehicle poses.
+Each final world must contain at least two connected modules, owned mutable state,
+valid geometry and exposed outputs. Interface publication may precede full code.
+Before closing work, run: node check.mjs
+This prints JSON evidence; share limitations and actual failed checks as FAIL notes.
+
+One integrated world is the final product. You do not need to submit a separate
+complete world per worker. Your module must be published with note/done --attach.
